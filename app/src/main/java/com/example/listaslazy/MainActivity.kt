@@ -1,6 +1,7 @@
 package com.example.listaslazy
 
 import android.os.Bundle
+import android.util.Log.i
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -12,6 +13,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
@@ -91,13 +96,28 @@ fun GameScreen(modifier: Modifier = Modifier) {
             }
 
         )
-        LazyColumn() {
+//        LazyRow() {
+//
+//            items(games){
+//                CardStudio(it)
+//            }
+//        }
+//
+//        LazyColumn() {
+//
+//            items (games){ game ->
+//                GameCard(game = game)
+//            }
+//
+//
+//        }
 
-            items (games){ game ->
-                GameCard(game = game)
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(150.dp)
+        ) {
+            items(games){
+              GameCard(it)
             }
-
-
         }
     }
 }
@@ -142,10 +162,11 @@ fun GameCard(game: Game) {
 }
 
 @Composable
-fun StudioCard(game : Game) {
+fun CardStudio(game : Game) {
 
     Card(
-        modifier = Modifier.size(150.dp).padding(4.dp)
+        modifier = Modifier.size(150.dp)
+            .padding(4.dp)
     ) {
         Column(
             modifier = Modifier.fillMaxSize(),
